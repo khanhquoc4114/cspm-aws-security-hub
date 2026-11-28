@@ -6,7 +6,7 @@ export default function Contributors() {
     {
       name: 'Phạm Nguyễn Hải Anh',
       role: 'Cloud Consultant',
-      avatar: 'https://media.licdn.com/dms/image/v2/D5603AQG515A1K31YaA/profile-displayphoto-crop_800_800/B56ZiUmPlwHQAM-/0/1754839711154?e=1771459200&v=beta&t=fywxsgztFIDB22zEUdmdQRUTb8DW5yi91t1tueVuyoM',
+      avatar: 'https://media2.dev.to/dynamic/image/width=320,height=320,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F2340884%2F908cdc59-426f-411f-8499-3d82fc13f276.jpg',
     },
     {
       name: 'Nguyễn Đặng Khánh Quốc',
