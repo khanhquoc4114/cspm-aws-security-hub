@@ -1,9 +1,5 @@
 # Cloud Security Posture Management with AWS Security Hub
 
-A Cloud Security Posture Management (CSPM) project for **NT534 – Advanced Network Security** at the University of Information Technology (UIT – VNU-HCM).
-
-- Demo videos: [YouTube playlist](https://www.youtube.com/playlist?list=PL7IdJecfX87jHfO43NYd6MXL8mBYWBAIf)
-
 ## Contents
 
 - [What is CSPM?](#what-is-cspm)
@@ -48,7 +44,7 @@ The setup uses a multi-account model: one Security Hub **administrator** account
 ├── aws-sharr-deploy.template        # ASR v2.0.2 – administrator stack (CloudFormation)
 ├── aws-sharr-member.template        # ASR v2.0.2 – member account stack
 ├── aws-sharr-member-roles.template  # ASR v2.0.2 – remediation IAM roles for member accounts
-└── securittyHub_detectVirus.json    # Security Hub finding imported from GuardDuty (malware demo)
+└── securittyHub_detectVirus.json    # Security Hub finding imported from GuardDuty
 ```
 
 The three `.template` files are the unmodified CloudFormation templates published by AWS Solutions for ASR v2.0.2 (formerly *AWS Security Hub Automated Response & Remediation*, SHARR).
@@ -108,7 +104,7 @@ Security groups filter inbound and outbound traffic to AWS resources, and they a
 
 ## Malware detection on EC2 with GuardDuty
 
-This demo shows how Security Hub aggregates findings from other AWS security services:
+Security Hub also aggregates findings from other AWS security services, such as GuardDuty:
 
 1. Malware samples (from an ELF malware-analysis training set) were placed on an EC2 instance.
 2. GuardDuty **Malware Protection for EC2** scanned the instance's EBS volume.
@@ -149,34 +145,13 @@ The full finding is in [`securittyHub_detectVirus.json`](securittyHub_detectViru
 | **Remediation runbook** | An SSM Automation document that performs the steps to fix the finding. |
 | **Playbook** | The set of control runbooks for one security standard. |
 
-### Prerequisites
-
-![Prerequisites](https://github.com/PNg-HA/CSPM-with-AWS-Security-Hub/assets/93396414/9c0f3edc-805b-40f7-b1fc-85c723a9eab0)
-
 ### Orchestrator workflow
 
 ![Orchestrator workflow](https://github.com/PNg-HA/CSPM-with-AWS-Security-Hub/assets/93396414/929db750-3807-4da9-af94-4f7bcf0a9dde)
 
-## Demos
+### Example: remediating EC2.13
 
-The project has five demos, all available in the [YouTube playlist](https://www.youtube.com/playlist?list=PL7IdJecfX87jHfO43NYd6MXL8mBYWBAIf). Only Demo 1 includes a detailed runbook walkthrough below.
-
-| # | Control | Scenario | Account |
-|---|---|---|---|
-| 1 | EC2.13 – Security groups should not allow ingress from 0.0.0.0/0 to port 22 | A security group opens port 22 to all IPv4 addresses | Member |
-| 2 | IAM.14 – IAM password policy should require at least one number | A weak IAM password policy | Member |
-| 3 | RDS.5 – RDS DB instances should be configured with multiple Availability Zones | An RDS DB instance in a single Availability Zone | Administrator |
-| 4 | EC2.7 – EBS default encryption should be enabled | EBS encryption by default is disabled and an unencrypted volume exists | Member |
-| 5 | S3.1 – S3 general purpose buckets should have block public access settings enabled | Block Public Access is disabled | Member |
-
-### Demo 1: EC2.13 – unrestricted SSH in a member account
-
-- **Input:** a user in the member account creates a security group that allows port 22 from `0.0.0.0/0`, which violates EC2.13.
-- **Action:** Security Hub detects the violation and ASR remediates it.
-- **Expected results:**
-  - A failed EC2.13 finding appears in Security Hub in both the administrator and the member account.
-  - An email notification reports the remediation status.
-  - The offending inbound rule is removed automatically.
+When a security group allows port 22 from `0.0.0.0/0`, Security Hub reports a failed EC2.13 finding and ASR removes the offending inbound rule using the runbooks below.
 
 #### Control runbook for EC2.13
 
