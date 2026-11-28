@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkcspm_with_aws_security_hub=globalThis.webpackChunkcspm_with_aws_security_hub||[]).push([[362],{8163(s){s.exports=JSON.parse('{"metadata":{"permalink":"/cspm-aws-security-hub/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":1,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

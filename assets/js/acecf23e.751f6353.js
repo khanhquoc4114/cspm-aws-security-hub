@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunkcspm_with_aws_security_hub=globalThis.webpackChunkcspm_with_aws_security_hub||[]).push([[903],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/CSPM-with-AWS-Security-Hub/blog","blogTitle":"Blog","authorsListPath":"/CSPM-with-AWS-Security-Hub/blog/authors"}')}}]);
