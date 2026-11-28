@@ -14,7 +14,7 @@ const config: Config = {
   },
 
   url: 'https://khanhquoc4114.github.io/',
-  baseUrl: '/CSPM-with-AWS-Security-Hub/',
+  baseUrl: '/cspm-aws-security-hub/',
 
   organizationName: 'khanhquoc4114',
   projectName: 'CSPM-with-AWS-Security-Hub',
